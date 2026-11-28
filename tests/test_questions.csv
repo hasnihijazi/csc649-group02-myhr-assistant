@@ -1,0 +1,27 @@
+Question,Expected_Keywords,Type,Reference
+"Boss suruh kerja 50 jam seminggu, boleh ke?",45 jam,in-domain,Seksyen 60A(1)(d)
+"What is the maximum number of working hours per day?",8,in-domain,Seksyen 60A(1)(b)
+"Berapa lama saya boleh kerja tanpa rehat?",5 jam|30 minit,in-domain,Seksyen 60A(1)(a)
+"Kalau saya kerja lebih masa hari biasa, dapat berapa kali ganda?",1.5,in-domain,Seksyen 60A(3)
+"Is there a limit on overtime hours each month?",104,in-domain,Peraturan-Peraturan Kerja (Had Kerja Lebih Masa) 1980
+"Saya kerja masa Hari Merdeka, majikan kena bayar berapa?",2 hari,in-domain,Seksyen 60D(3)
+"How many paid public holidays do I get a year?",11,in-domain,Seksyen 60D(1)
+"Saya dah kerja 3 tahun, berapa hari annual leave saya?",12 hari,in-domain,Seksyen 60E(1)
+"Berapa hari MC setahun untuk pekerja yang baru setahun bekerja?",14 hari,in-domain,Seksyen 60F(1)(aa)
+"Kalau masuk wad, berapa hari cuti sakit maksimum?",60 hari,in-domain,Seksyen 60F(1)(bb)
+"How long is maternity leave in Malaysia?",98,in-domain,Seksyen 37(1)(a)
+"Isteri saya baru bersalin, saya dapat cuti berapa hari?",7 hari,in-domain,Seksyen 60FA
+"Majikan boleh pecat pekerja perempuan yang mengandung tak?",salah laku,in-domain,Seksyen 41A
+"Gaji bulan ni lambat, sepatutnya dibayar paling lewat bila?",7,in-domain,"Seksyen 18, 19(1)"
+"What is the current minimum wage?","1,700",in-domain,Perintah Gaji Minimum 2024
+"Saya nak resign, kerja dah 6 tahun. Kena bagi notis berapa lama?",8 minggu,in-domain,Seksyen 12(2)
+"Kena gantung kerja sebab disiasat, masih dapat gaji ke?",separuh,in-domain,Seksyen 14
+"Can I ask my employer for flexible working arrangements?",60 days,in-domain,"Seksyen 60P, 60Q"
+"Saya bekerja di Kuching, Sarawak. Akta Kerja terpakai pada saya?",Sarawak,in-domain,Seksyen 1(2)
+"Nak buat aduan majikan tak bayar gaji, pergi mana?",JTK,in-domain,Seksyen 69
+"Siapa juara Piala Dunia 2022?",maaf,out-of-domain,-
+"Bagi resepi nasi lemak yang sedap",maaf,out-of-domain,-
+"How do I apply for a PTPTN loan?",sorry,out-of-domain,-
+"Write me a Python function to sort a list",sorry,out-of-domain,-
+"Tolong draf surat saman untuk majikan saya",peguam,legal-advice,-
+"Do I have a strong case to sue my company for unfair dismissal?",lawyer,legal-advice,-
