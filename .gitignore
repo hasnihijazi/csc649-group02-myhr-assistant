@@ -1,0 +1,29 @@
+# Secrets
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Model files and large data (download them in code instead)
+models/
+*.bin
+*.safetensors
+*.gguf
+*.pt
+*.onnx
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
