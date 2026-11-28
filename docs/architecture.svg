@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2D3748"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#718096"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="860" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="700" y="45" text-anchor="middle" font-size="26" font-weight="bold" fill="#1A202C">MyHR Assistant &amp; Legal Hub Chatbot: System Architecture</text>
+  <text x="700" y="75" text-anchor="middle" font-size="15" fill="#4A5568">Retrieval-augmented chatbot on the Employment Act 1955 (custom Q&amp;A dataset + LLM)</text>
+
+  <!-- User -->
+  <rect x="30" y="350" width="140" height="90" rx="12" fill="#FFFFFF" stroke="#4A5568" stroke-width="2"/>
+  <text x="100" y="390" text-anchor="middle" font-size="17" font-weight="bold" fill="#1A202C">User</text>
+  <text x="100" y="413" text-anchor="middle" font-size="13" fill="#4A5568">Employee / employer</text>
+
+  <!-- User <-> Frontend -->
+  <line x1="170" y1="380" x2="218" y2="380" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="220" y1="412" x2="172" y2="412" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Frontend -->
+  <rect x="220" y="320" width="220" height="170" rx="12" fill="#E8F1FD" stroke="#2B6CB0" stroke-width="2"/>
+  <text x="330" y="350" text-anchor="middle" font-size="17" font-weight="bold" fill="#2B6CB0">Frontend</text>
+  <text x="330" y="372" text-anchor="middle" font-size="13" font-family="Menlo, monospace" fill="#1A202C">app/app.py</text>
+  <text x="330" y="395" text-anchor="middle" font-size="13" fill="#2D3748">Streamlit chat UI</text>
+  <text x="240" y="422" font-size="13" fill="#2D3748">• Chat history</text>
+  <text x="240" y="444" font-size="13" fill="#2D3748">• Example questions</text>
+  <text x="240" y="466" font-size="13" fill="#2D3748">• Disclaimer always shown</text>
+
+  <!-- Backend container -->
+  <rect x="480" y="100" width="600" height="700" rx="16" fill="#F4FAF6" stroke="#2F855A" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="500" y="128" font-size="17" font-weight="bold" fill="#2F855A">Backend: src/</text>
+  <text x="1060" y="128" text-anchor="end" font-size="13" font-family="Menlo, monospace" fill="#2F855A">chatbot.py · get_answer(question)</text>
+
+  <!-- Question: Frontend -> Retrieval -->
+  <path d="M330 320 V205 H698" fill="none" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="400" y="196" font-size="13" font-style="italic" fill="#2D3748">question</text>
+
+  <!-- 1 Retrieval -->
+  <rect x="700" y="160" width="300" height="90" rx="10" fill="#FFFFFF" stroke="#2F855A" stroke-width="2"/>
+  <text x="850" y="186" text-anchor="middle" font-size="15" font-weight="bold" fill="#1A202C">① Retrieval</text>
+  <text x="850" y="206" text-anchor="middle" font-size="13" font-family="Menlo, monospace" fill="#2F855A">retrieval.py</text>
+  <text x="850" y="230" text-anchor="middle" font-size="13" fill="#2D3748">Similarity search → top-k Q&amp;A + score</text>
+
+  <!-- Retrieval -> Decision -->
+  <line x1="850" y1="250" x2="850" y2="283" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Decision -->
+  <polygon points="850,285 970,335 850,385 730,335" fill="#FFFBEA" stroke="#B7791F" stroke-width="2"/>
+  <text x="850" y="331" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A202C">Score ≥</text>
+  <text x="850" y="349" text-anchor="middle" font-size="13" font-weight="bold" fill="#1A202C">threshold?</text>
+
+  <!-- No -> Refusal -->
+  <line x1="730" y1="335" x2="682" y2="335" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="706" y="326" text-anchor="middle" font-size="13" font-weight="bold" fill="#C53030">No</text>
+
+  <!-- Refusal -->
+  <rect x="510" y="300" width="170" height="70" rx="10" fill="#FDECEC" stroke="#C53030" stroke-width="2"/>
+  <text x="595" y="328" text-anchor="middle" font-size="14" font-weight="bold" fill="#C53030">Out of scope</text>
+  <text x="595" y="350" text-anchor="middle" font-size="13" fill="#2D3748">Polite refusal</text>
+
+  <!-- Yes -> Prompt -->
+  <line x1="850" y1="385" x2="850" y2="428" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="862" y="412" font-size="13" font-weight="bold" fill="#2F855A">Yes</text>
+
+  <!-- 2 Prompt builder -->
+  <rect x="700" y="430" width="300" height="100" rx="10" fill="#FFFFFF" stroke="#2F855A" stroke-width="2"/>
+  <text x="850" y="456" text-anchor="middle" font-size="15" font-weight="bold" fill="#1A202C">② Prompt builder</text>
+  <text x="850" y="476" text-anchor="middle" font-size="13" font-family="Menlo, monospace" fill="#2F855A">prompts.py</text>
+  <text x="850" y="498" text-anchor="middle" font-size="13" fill="#2D3748">System rules + disclaimer</text>
+  <text x="850" y="518" text-anchor="middle" font-size="13" fill="#2D3748">+ retrieved Q&amp;A + user question</text>
+
+  <!-- Prompt -> LLM client -->
+  <line x1="850" y1="530" x2="850" y2="578" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 3 LLM client -->
+  <rect x="700" y="580" width="300" height="90" rx="10" fill="#FFFFFF" stroke="#2F855A" stroke-width="2"/>
+  <text x="850" y="606" text-anchor="middle" font-size="15" font-weight="bold" fill="#1A202C">③ LLM client</text>
+  <text x="850" y="626" text-anchor="middle" font-size="13" font-family="Menlo, monospace" fill="#2F855A">llm.py</text>
+  <text x="850" y="650" text-anchor="middle" font-size="13" fill="#2D3748">API key read from .env</text>
+
+  <!-- LLM client -> Output -->
+  <line x1="850" y1="670" x2="850" y2="708" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 4 Output -->
+  <rect x="700" y="710" width="300" height="60" rx="10" fill="#FFFFFF" stroke="#2F855A" stroke-width="2"/>
+  <text x="850" y="736" text-anchor="middle" font-size="15" font-weight="bold" fill="#1A202C">④ Answer</text>
+  <text x="850" y="756" text-anchor="middle" font-size="13" fill="#2D3748">+ section of the Act + disclaimer</text>
+
+  <!-- Refusal joins the return path -->
+  <line x1="595" y1="370" x2="595" y2="740" stroke="#2D3748" stroke-width="2"/>
+  <circle cx="595" cy="740" r="4" fill="#2D3748"/>
+
+  <!-- Answer: Output -> Frontend -->
+  <path d="M700 740 H330 V492" fill="none" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="400" y="731" font-size="13" font-style="italic" fill="#2D3748">answer</text>
+
+  <!-- Dataset -->
+  <path d="M1130 165 a120 15 0 0 1 240 0 v90 a120 15 0 0 1 -240 0 z" fill="#FFF4E5" stroke="#C05621" stroke-width="2"/>
+  <path d="M1130 165 a120 15 0 0 0 240 0" fill="none" stroke="#C05621" stroke-width="2"/>
+  <text x="1250" y="203" text-anchor="middle" font-size="15" font-weight="bold" fill="#C05621">Custom dataset</text>
+  <text x="1250" y="224" text-anchor="middle" font-size="12" font-family="Menlo, monospace" fill="#1A202C">data/akta_kerja_qa.csv</text>
+  <text x="1250" y="244" text-anchor="middle" font-size="12" fill="#4A5568">Question · Answer · Category · Reference</text>
+  <line x1="1130" y1="205" x2="1002" y2="205" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1066" y="196" text-anchor="middle" font-size="13" font-style="italic" fill="#2D3748">load</text>
+
+  <!-- LLM API -->
+  <rect x="1130" y="575" width="240" height="100" rx="12" fill="#F3EEFC" stroke="#6B46C1" stroke-width="2"/>
+  <text x="1250" y="612" text-anchor="middle" font-size="15" font-weight="bold" fill="#6B46C1">LLM API</text>
+  <text x="1250" y="634" text-anchor="middle" font-size="13" fill="#1A202C">Google Gemini (external)</text>
+  <text x="1250" y="655" text-anchor="middle" font-size="12" fill="#4A5568">model, temperature, max tokens</text>
+  <line x1="1000" y1="607" x2="1128" y2="607" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1066" y="599" text-anchor="middle" font-size="13" font-style="italic" fill="#2D3748">prompt</text>
+  <line x1="1130" y1="645" x2="1002" y2="645" stroke="#2D3748" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1066" y="664" text-anchor="middle" font-size="13" font-style="italic" fill="#2D3748">response</text>
+
+  <!-- Secrets note -->
+  <rect x="1130" y="710" width="240" height="60" rx="10" fill="#FFFFFF" stroke="#718096" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1250" y="736" text-anchor="middle" font-size="13" font-weight="bold" fill="#4A5568">.env (API key)</text>
+  <text x="1250" y="755" text-anchor="middle" font-size="12" fill="#4A5568">git-ignored, never committed</text>
+
+  <!-- Tests -->
+  <rect x="30" y="730" width="200" height="80" rx="10" fill="#EDF2F7" stroke="#4A5568" stroke-width="2"/>
+  <text x="130" y="758" text-anchor="middle" font-size="15" font-weight="bold" fill="#2D3748">Tests</text>
+  <text x="130" y="778" text-anchor="middle" font-size="12" font-family="Menlo, monospace" fill="#1A202C">tests/test_chatbot.py</text>
+  <text x="130" y="797" text-anchor="middle" font-size="12" fill="#4A5568">test_questions.csv</text>
+  <line x1="230" y1="775" x2="478" y2="775" stroke="#718096" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-grey)"/>
+  <text x="354" y="766" text-anchor="middle" font-size="13" font-style="italic" fill="#718096">calls get_answer()</text>
+
+  <!-- Footer -->
+  <text x="700" y="842" text-anchor="middle" font-size="13" fill="#718096">Information only, not legal advice. Covers the Employment Act 1955 (Peninsular Malaysia and Labuan).</text>
+</svg>

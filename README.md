@@ -11,7 +11,7 @@ CSC649 Special Topics in Computer Science, Group 02.
 | Name | GitHub username | Role |
 |------|-----------------|------|
 | Nur Hasni Binti Mohamad Hijazi | [@hasnihijazi](https://github.com/hasnihijazi) | Project Leader |
-| _Name_ | _username_ | Frontend Developer |
+| Nurhidayah Binti Md Yunus | [@nurhidayahyunus](https://github.com/nurhidayahyunus) | Frontend Developer |
 | _Name_ | _username_ | Backend Developer / Model Integrator |
 | _Name_ | _username_ | Domain Specialist |
 
@@ -23,23 +23,15 @@ CSC649 Special Topics in Computer Science, Group 02.
 
 ## Architecture
 
-```
-User question
-     │
-     ▼
-Frontend (app/)  ──►  Retrieval (src/)  ──►  Top matching Q&A pairs from data/
-                           │
-                           ▼
-                 Prompt = instructions + retrieved Q&A + question
-                           │
-                           ▼
-                        LLM API
-                           │
-                           ▼
-               Answer + section reference + disclaimer
-```
+![System architecture](docs/architecture.png)
 
-_Add the final diagram to `docs/` and link it here._
+1. The user asks a question in the chat interface (`app/`).
+2. `get_answer()` in `src/chatbot.py` searches the custom dataset for the most similar Q&A pairs.
+3. If no pair is similar enough, the chatbot politely says the question is outside its scope.
+4. Otherwise, the retrieved Q&A pairs and the question are put into a prompt with the system rules.
+5. The LLM API writes the answer, which is shown with the section of the Act and the disclaimer.
+
+The editable source of the diagram is [`docs/architecture.svg`](docs/architecture.svg).
 
 ## Model
 
