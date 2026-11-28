@@ -11,7 +11,7 @@ CSC649 Special Topics in Computer Science, Group 02.
 | Name | GitHub username | Role |
 |------|-----------------|------|
 | Nur Hasni Binti Mohamad Hijazi | [@hasnihijazi](https://github.com/hasnihijazi) | Project Leader |
-| _Name_ | _username_ | Frontend Developer |
+| Nurhidayah Binti Md Yunus | [@nurhidayahyunus](https://github.com/nurhidayahyunus) | Frontend Developer |
 | _Name_ | _username_ | Backend Developer / Model Integrator |
 | _Name_ | _username_ | Domain Specialist |
 
