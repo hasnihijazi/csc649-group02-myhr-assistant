@@ -22,7 +22,15 @@ CSV with these columns:
 ## Sources
 
 - Employment Act 1955 (Act 265), including the Employment (Amendment) Act 2022, in force 1 January 2023
-- _Add every other source you used here (for example JTKSM guidance pages), with a link._
+- Employment (Limitation of Overtime Work) Regulations 1980 (Peraturan-Peraturan Kerja (Had Kerja Lebih Masa) 1980)
+- Employment (Termination and Lay-Off Benefits) Regulations 1980 (Peraturan-Peraturan Kerja (Faedah Penamatan dan Rentikan Sementara) 1980)
+- Minimum Wages Order 2024 (Perintah Gaji Minimum 2024)
+- Industrial Relations Act 1967, Section 20 (unfair dismissal)
+- Anti-Sexual Harassment Act 2022
+- Department of Labour Peninsular Malaysia (JTKSM): https://jtksm.mohr.gov.my
+
+The pairs marked `Luar Skop` (out of scope) have no legal source; they teach
+the chatbot which questions to refuse.
 
 ## Data rules
 
