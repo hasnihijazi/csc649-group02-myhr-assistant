@@ -6,7 +6,7 @@ This folder holds the custom dataset for the MyHR Assistant & Legal Hub Chatbot.
 
 | File | Description |
 |------|-------------|
-| `akta_kerja_qa.csv` | Question-answer pairs on the Employment Act 1955 (to be added by the Domain Specialist) |
+| `akta_kerja_qa.csv` | Question-answer pairs on the Employment Act 1955 |
 
 ## Format
 
