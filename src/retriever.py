@@ -25,23 +25,28 @@ GLOSSARY = {
     "weekly": "seminggu", "month": "bulan", "monthly": "sebulan",
     "year": "tahun", "years": "tahun", "maximum": "maksimum", "max": "maksimum",
     "limit": "had maksimum", "rest": "rehat", "break": "rehat",
-    "tanpa": "berturut-turut waktu rehat semasa bekerja",
+    "tanpa": "berturut-turut",
     "leave": "cuti", "annual": "cuti tahunan", "sick": "cuti sakit",
     "mc": "cuti sakit", "hospital": "hospital", "wad": "hospital",
     "ward": "hospital", "maternity": "cuti bersalin", "pregnant": "mengandung",
     "paternity": "cuti paterniti", "isteri": "paterniti lelaki",
-    "wife": "paterniti lelaki", "overtime": "lebih masa OT", "ot": "OT",
+    "wife": "paterniti lelaki", "overtime": "lebih masa OT",
+    "ot": "kadar kerja lebih masa OT",
     "holiday": "cuti umum", "holidays": "cuti umum", "public": "umum",
     "merdeka": "cuti umum hari kebangsaan", "raya": "cuti umum",
     "salary": "gaji", "wage": "gaji", "wages": "gaji", "pay": "bayar gaji",
-    "paid": "bergaji", "late": "gaji mesti dibayar hari ke-7",
+    "paid": "bergaji", "late": "lewat",
     "lambat": "gaji mesti dibayar hari ke-7", "many": "berapa", "long": "berapa lama",
-    "minimum": "minimum", "deduct": "potong", "resign": "berhenti notis",
+    "minimum": "minimum", "deduct": "potong gaji", "cut": "potong gaji",
+    "everyday": "sehari", "dibuang": "dibuang kerja secara tidak adil",
+    "buang": "dibuang kerja secara tidak adil", "sebab": "tidak adil",
+    "resign": "berhenti notis",
     "notice": "notis", "quit": "berhenti notis", "fired": "buang kerja",
     "dismissed": "buang kerja", "dismissal": "buang kerja", "pecat": "berhenti",
     "suspend": "gantung", "suspended": "gantung", "disiasat": "siasatan gantung",
     "flexible": "fleksibel", "complaint": "aduan", "complain": "aduan",
-    "report": "aduan", "employer": "majikan", "boss": "majikan",
+    "report": "aduan", "aduan": "aduan Jabatan Tenaga Kerja melanggar",
+    "employer": "majikan", "boss": "majikan",
     "bos": "majikan", "company": "majikan", "contract": "kontrak bertulis",
     "harassment": "gangguan seksual", "harassed": "gangguan seksual",
     "retrenchment": "pemberhentian faedah", "retrenched": "pemberhentian faedah",
@@ -49,12 +54,23 @@ GLOSSARY = {
     "covered": "dilindungi", "act": "akta",
 }
 
+# Everyday phrases whose meaning is lost when the words are read one by one.
+PHRASES = {
+    "tak dapat gaji": "gaji tidak dibayar aduan Jabatan Tenaga Kerja melanggar",
+    "tak bayar gaji": "gaji tidak dibayar aduan Jabatan Tenaga Kerja melanggar",
+    "gaji tak masuk": "gaji tidak dibayar aduan Jabatan Tenaga Kerja melanggar",
+    "not paid": "gaji tidak dibayar aduan Jabatan Tenaga Kerja melanggar",
+    "unpaid salary": "gaji tidak dibayar aduan Jabatan Tenaga Kerja melanggar",
+}
+
 _WORD = re.compile(r"[a-zA-Z]+")
 
 
 def expand_query(question: str) -> str:
     """Add Malay keywords for any English or slang words in the question."""
-    extra = [GLOSSARY[w] for w in _WORD.findall(question.lower()) if w in GLOSSARY]
+    lower = question.lower()
+    extra = [GLOSSARY[w] for w in _WORD.findall(lower) if w in GLOSSARY]
+    extra += [meaning for phrase, meaning in PHRASES.items() if phrase in lower]
     return question + " " + " ".join(extra)
 
 
