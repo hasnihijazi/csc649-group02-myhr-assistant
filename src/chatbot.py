@@ -23,10 +23,14 @@ from src.retriever import Match, Retriever
 
 load_dotenv()
 
-MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL_NAME = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 TEMPERATURE = 0.2
 MAX_OUTPUT_TOKENS = 512
 TOP_K = 3
+# Give up on the API after this long and use the dataset answer instead,
+# so the user never waits minutes when Gemini is busy.
+API_TIMEOUT_MS = 20_000
+API_ATTEMPTS = 2  # 1 try + 1 retry
 # Below this similarity score the question is treated as out of scope.
 # Chosen by checking the scores of tests/test_questions.csv.
 MIN_SCORE = 0.22
@@ -71,8 +75,15 @@ def get_client():
     if not key or key == "put-your-key-here":
         return None
     from google import genai
+    from google.genai import types
 
-    return genai.Client(api_key=key)
+    return genai.Client(
+        api_key=key,
+        http_options=types.HttpOptions(
+            timeout=API_TIMEOUT_MS,
+            retry_options=types.HttpRetryOptions(attempts=API_ATTEMPTS),
+        ),
+    )
 
 
 def build_prompt(question: str, matches: list[Match]) -> str:
@@ -99,7 +110,6 @@ def ask_llm(question: str, matches: list[Match]) -> str | None:
                 system_instruction=prompts.SYSTEM_PROMPT,
                 temperature=TEMPERATURE,
                 max_output_tokens=MAX_OUTPUT_TOKENS,
-                thinking_config=types.ThinkingConfig(thinking_budget=0),
             ),
         )
         return (response.text or "").strip() or None
