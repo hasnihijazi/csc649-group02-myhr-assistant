@@ -32,6 +32,7 @@ MODE_BADGE = {
     "dataset": ("📚 Terus daripada dataset", "#1D4ED8", "#DBEAFE"),
     "out_of_scope": ("🚫 Di luar skop", "#B91C1C", "#FEE2E2"),
     "legal_referral": ("⚖️ Rujuk peguam / JTK", "#B45309", "#FEF3C7"),
+    "small_talk": ("💬 Perbualan", "#6D28D9", "#EDE9FE"),
 }
 
 CSS = """
@@ -155,6 +156,10 @@ def badges_html(msg):
     if msg["sources"] and msg["mode"] in ("llm", "dataset"):
         ref = msg["sources"][0]["reference"]
         parts.append(f'<span class="badge grey">📖 {ref}</span>')
+    if msg.get("sentiment") == "negative":
+        parts.append('<span class="badge grey">💛 Empati</span>')
+    elif msg.get("sentiment") == "confused":
+        parts.append('<span class="badge grey">💡 Penerangan ringkas</span>')
     if msg.get("seconds") is not None:
         parts.append(f'<span class="badge grey">⏱️ {msg["seconds"]:.1f} s</span>')
     return (
@@ -221,13 +226,16 @@ if question:
     with st.chat_message("assistant"):
         with st.spinner("Mencari jawapan dalam Akta Kerja... / Searching the Act..."):
             start = time.perf_counter()
-            answer = get_answer(question)
+            # Earlier messages (not the one just added), so the bot can
+            # understand follow-ups such as "Kalau 3 tahun pula?".
+            answer = get_answer(question, history=st.session_state.messages[:-1])
             seconds = time.perf_counter() - start
         msg = {
             "role": "assistant",
             "text": answer.text,
             "mode": answer.mode,
             "language": answer.language,
+            "sentiment": answer.sentiment,
             "seconds": seconds,
             "sources": [
                 {
