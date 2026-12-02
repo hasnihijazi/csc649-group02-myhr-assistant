@@ -13,15 +13,38 @@ or "(Reference: Section 60A)".
 5. If the reference pairs do not answer the question, say you are not sure and \
 suggest contacting the Labour Department (JTK).
 6. You give general information only, never legal advice. Do not draft legal \
-documents or judge whether someone will win a case."""
+documents or judge whether someone will win a case.
+7. You only cover Malaysia (Peninsular Malaysia and Labuan). If the user asks \
+about another country, say clearly that you only cover Malaysian law.
+8. Follow the "User mood" note: be warm with upset users and use very simple \
+words with confused users."""
+
+# Told to Gemini, for each mood found by detect_sentiment().
+MOOD_NOTE = {
+    "negative": "upset or angry. An empathy sentence is already shown before your "
+    "answer, so do not add another one.",
+    "confused": "confused. A reassurance is already shown before your answer, so "
+    "do not add another one. Explain in very simple words.",
+    "positive": "friendly.",
+    "neutral": "no emotion words found. If the message still shows distress (for "
+    "example no salary for months, cannot feed the family), start with one short "
+    "sentence of empathy.",
+}
 
 ANSWER_TEMPLATE = """Reference Q&A pairs from our dataset:
 
 {context}
 
+Conversation so far (use it to understand follow-up questions):
+{conversation}
+
 User question: {question}
 
-Answer the user's question using the rules."""
+User mood: {mood}
+
+Answer the user's question using the rules. Reply in {language}."""
+
+LANGUAGE_NAME = {"ms": "Bahasa Melayu", "en": "English"}
 
 CONTEXT_ITEM = "Q: {question}\nA: {answer}\nSection: {reference}"
 
@@ -48,6 +71,34 @@ LEGAL_REFERRAL = {
         "Sorry, I only give general information about the Employment Act 1955, "
         "not legal advice. For your own case, please contact a lawyer, the Labour "
         "Department (JTK) or the Legal Aid Bureau."
+    ),
+}
+
+# Added before the answer when the user sounds upset or angry.
+EMPATHY = {
+    "ms": "Saya faham situasi ini memang mengecewakan. Mari saya terangkan hak anda.",
+    "en": "I'm sorry you're going through this. I understand it is stressful, "
+    "so let me explain your rights.",
+}
+
+# Added before the answer when the user sounds confused.
+CLARIFY = {
+    "ms": "Tak mengapa, saya terangkan secara ringkas.",
+    "en": "No problem, let me explain it simply.",
+}
+
+# Opening line for each mood (none for neutral or positive).
+OPENING = {"negative": EMPATHY, "confused": CLARIFY}
+
+# Reply to thanks or a greeting.
+SMALL_TALK = {
+    "ms": (
+        "Sama-sama! 😊 Ada lagi soalan tentang waktu kerja, cuti, gaji atau "
+        "penamatan kerja? Saya sedia membantu."
+    ),
+    "en": (
+        "You're welcome! 😊 Do you have another question about working hours, "
+        "leave, wages or termination? I'm happy to help."
     ),
 }
 
