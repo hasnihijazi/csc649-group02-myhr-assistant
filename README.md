@@ -96,7 +96,7 @@ python -m tests.run_test_cases --label after --delay 5
 
 ## Demo
 
-_Link to the demo video and screenshots._
+- **Demo video:** [Watch on Google Drive](https://drive.google.com/file/d/1p43V9xpwpey72AH4KREUJ023LtCjFDCj/view?usp=sharing)
 
 ## Limitations
 
