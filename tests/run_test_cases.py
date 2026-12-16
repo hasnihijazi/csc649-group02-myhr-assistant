@@ -143,7 +143,7 @@ def write_markdown(path: Path, label: str, results: list[dict]) -> None:
         f"| **All** | **{p}** | **{len(results) - p}** | **{p / len(results):.0%}** |",
         "",
         "Task Completion Rate = (tasks completed / tasks attempted) x 100.",
-        "UX peer-review scores (1-5) are recorded separately in tests/ux_peer_review.md.",
+        "UX peer-review scores (1-5) are in the presentation slides.",
     ]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
