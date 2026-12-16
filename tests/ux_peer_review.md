@@ -1,5 +1,7 @@
 # UX peer review (Test type 6: User Experience)
 
+> The reviewers' scores and comments are in the presentation slides. This file is the form and the tasks they followed.
+
 A student from **another group** uses MyHR Assistant for 5 to 10 minutes
 (`streamlit run app/app.py`), then gives a score from 1 (poor) to 5 (excellent).
 
