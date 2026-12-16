@@ -94,6 +94,8 @@ python -m tests.run_test_cases --label after --delay 5
 
 `--delay 5` waits 5 seconds between messages so the Gemini free tier (15 requests a minute) is not used up.
 
+Two students from other groups reviewed the chatbot's user experience (scores 1-5, using the tasks in [`tests/ux_peer_review.md`](tests/ux_peer_review.md)). **Average UX score: 4.9 / 5** (Ease of use 5.0, Clarity 5.0, Engagement 5.0, Empathy 4.5, Flow smoothness 5.0). The full results are in the presentation slides.
+
 ## Demo
 
 - **Demo video:** [Watch on Google Drive](https://drive.google.com/file/d/1p43V9xpwpey72AH4KREUJ023LtCjFDCj/view?usp=sharing)
@@ -107,8 +109,7 @@ python -m tests.run_test_cases --label after --delay 5
 - Follow-up questions depend on the previous turn. Without conversation history, "Kalau 3 tahun pula?" was answered about annual leave instead of the notice period (TC10). The bot only joins a short follow-up to the question just before it, so a follow-up about a topic from several turns earlier may lose its context.
 - Empathy depends on detecting the user's mood. Before the fix, angry or distressed users got a plain answer with no empathy, and one distressed user with no emotion words was told the question was out of scope (TC25). Mood is now detected by keywords plus Gemini, which can still miss sarcasm or unusual wording.
 - If the Gemini API is down or the free tier limit (15 requests a minute) is reached, the bot shows the closest dataset answer as it is. That answer may not fit the exact question or the user's language.
-- The test set has 25 cases, and each was run once. A PASS means the answer contains the expected keywords (for example "45" or "JTK"), not that a person checked it. Gemini's answers can change between runs, so the 100% result in [`tests/results/after.md`](tests/results/after.md) (up from 55% in [`before.md`](tests/results/before.md)) does not guarantee every real question is answered correctly.
-- The UX peer review by another group ([`tests/ux_peer_review.md`](tests/ux_peer_review.md)) has not been done yet.
+- The test set has 25 cases, and each was run once. A PASS means the answer contains the expected keywords (for example "45" or "JTK"), not that a person checked it. Gemini's answers can change between runs, so the 100% result in [`tests/results/after.md`](tests/results/after.md) (up from 48%, 12/25, before the fixes; see [`tests/README.md`](tests/README.md)) does not guarantee every real question is answered correctly.
 
 ## GenAI use
 
