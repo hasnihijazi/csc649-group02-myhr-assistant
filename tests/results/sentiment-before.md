@@ -16,4 +16,4 @@ History passed to get_answer(): yes
 | **All** | **0** | **3** | **0%** |
 
 Task Completion Rate = (tasks completed / tasks attempted) x 100.
-UX peer-review scores (1-5) are recorded separately in tests/ux_peer_review.md.
+UX peer-review scores (1-5) are in the presentation slides.
