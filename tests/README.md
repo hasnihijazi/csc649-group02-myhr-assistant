@@ -12,7 +12,7 @@ follow the Class 4 guide (Testing a ChatBot).
 | `results/before.md` | Round 1, before the fixes (12/22 passed) |
 | `results/sentiment-before.md` | Round 2: 3 harder sentiment tests, before the fixes (0/3 passed) |
 | `results/after.md` | All 25 tests after the fixes (25/25 passed) |
-| `ux_peer_review.md` | Form for the UX peer review by a student from another group (scores 1-5) |
+| `ux_peer_review.md` | Form and tasks for the UX peer review by students from other groups (scores 1-5); the results are in the presentation slides |
 
 ## How to run
 
