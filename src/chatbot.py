@@ -55,6 +55,8 @@ MALAY_WORDS = {
     "yang", "dan", "di", "masa", "hari", "bolehkah", "sepatutnya", "pergi",
     "terima", "kasih", "sangat", "membantu", "pula", "lagi", "tu", "ni",
     "kat", "dia", "kami", "kita", "ada", "jika", "sudah", "apakah", "berapakah",
+    "assalamualaikum", "salam", "sejahtera", "selamat", "pagi", "petang",
+    "malam", "hai", "helo", "waalaikumsalam",
 }
 
 # Words that show the user is upset, angry or stressed (BM and English).
@@ -72,9 +74,20 @@ CONFUSED = re.compile(
     re.IGNORECASE,
 )
 # Thanks and greetings that are not a question about the Act.
+THANKS = re.compile(
+    r"^\W*(terima kasih|thanks?|thank you|tq|tqvm|ok(ay)?|baik)\b",
+    re.IGNORECASE,
+)
+SALAM = re.compile(
+    r"^\W*(assalamualaikum|assalamu'?alaikum|salam sejahtera|salam)\b",
+    re.IGNORECASE,
+)
+GREETING = re.compile(
+    r"^\W*(hai|hi|hey|hello|helo|selamat (pagi|petang|malam|tengah hari))\b",
+    re.IGNORECASE,
+)
 SMALL_TALK = re.compile(
-    r"^\W*(terima kasih|thanks?|thank you|tq|tqvm|ok(ay)?|baik|hai|hi|hello|helo|"
-    r"assalamualaikum|salam|selamat (pagi|petang|malam))\b",
+    f"({THANKS.pattern})|({SALAM.pattern})|({GREETING.pattern})",
     re.IGNORECASE,
 )
 # Words that mark a message as a follow-up to the previous question.
@@ -218,7 +231,13 @@ def get_answer(
 
     # Thanks / greeting with no real question in it.
     if is_small_talk(question):
-        return Answer(prompts.SMALL_TALK[lang], "small_talk", lang, sentiment=mood)
+        if SALAM.search(question):
+            reply = prompts.SALAM[lang]
+        elif THANKS.search(question):
+            reply = prompts.THANKS[lang]
+        else:
+            reply = prompts.GREETING[lang]
+        return Answer(reply, "small_talk", lang, sentiment=mood)
 
     if LEGAL_ADVICE.search(question):
         return Answer(prompts.LEGAL_REFERRAL[lang], "legal_referral", lang, sentiment=mood)
