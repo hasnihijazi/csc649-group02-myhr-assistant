@@ -94,8 +94,8 @@ CLARIFY = {
 # Opening line for each mood (none for neutral or positive).
 OPENING = {"negative": EMPATHY, "confused": CLARIFY}
 
-# Reply to thanks or a greeting.
-SMALL_TALK = {
+# Reply to thanks
+THANKS = {
     "ms": (
         "Sama-sama! 😊 Ada lagi soalan tentang waktu kerja, cuti, gaji atau "
         "penamatan kerja? Saya sedia membantu."
@@ -105,6 +105,30 @@ SMALL_TALK = {
         "leave, wages or termination? I'm happy to help."
     ),
 }
+
+GREETING = {
+    "ms": (
+        "Hai! 👋 Saya MyHR Assistant. Tanya saya apa-apa tentang hak "
+        "pekerja di bawah Akta Kerja 1955 — waktu kerja, cuti, gaji atau notis berhenti."
+    ),
+    "en": (
+        "Hi! 👋 I'm MyHR Assistant. Ask me anything about your rights under "
+        "the Employment Act 1955 — working hours, leave, wages or notice of resignation."
+    ),
+}
+
+SALAM = {
+    "ms": (
+        "Waalaikumsalam! 😊 Saya MyHR Assistant. Ada apa-apa soalan tentang "
+        "waktu kerja, cuti, gaji atau penamatan kerja?"
+    ),
+    "en": (
+        "Waalaikumsalam! 😊 I'm MyHR Assistant. Do you have a question about "
+        "working hours, leave, wages or termination?"
+    ),
+}
+
+SMALL_TALK = THANKS
 
 DATASET_ANSWER = {
     "ms": "{answer}\n\n(Rujukan: {reference})",
